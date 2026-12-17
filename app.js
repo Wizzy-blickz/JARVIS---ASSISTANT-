@@ -39,6 +39,7 @@ conversationHistory.push(
   { role: "user", content: message },
   { role: "assistant", content: replyText }
 );
+alert("SAVED HISTORY: " + JSON.stringify(conversationHistory));
 
 conversationHistory.splice(0, Math.max(0, conversationHistory.length - 20));
 

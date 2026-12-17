@@ -43,7 +43,7 @@ else if(s.startsWith("search google for ")){const term=q.slice("search google fo
 else if(s.startsWith("search for ")){const term=q.slice(11);answer="Searching the web for "+term+".";reply(answer);window.open("https://www.google.com/search?q="+encodeURIComponent(term),"_blank","noopener");return;}
 else if(/\bhello\b|\bhi jarvis\b|\bhey jarvis\b/.test(s)){answer="Hello. JARVIS is ready. What can I do for you?";}
 else if(/\bwho are you\b/.test(s)){answer="I am JARVIS, your personal assistant interface. My local command systems are active.";}
-else{answer="I received your message. My AI brain has not been connected yet, so I cannot answer open-ended questions in this version. You can still use the quick commands, time, date and web search.";}
+else{askCloudflare(q);return;}
 reply(answer);
 }
 $("#form").addEventListener("submit",e=>{e.preventDefault();handle(promptBox.value);});

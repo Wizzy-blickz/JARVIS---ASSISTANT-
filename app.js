@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
 const log=$("#log"), promptBox=$("#prompt"), state=$("#state");
+const conversationHistory = [];
 function addMessage(who,text){const el=document.createElement("div");el.className="message "+(who==="YOU"?"user":"jarvis");const b=document.createElement("b");b.textContent=who;const p=document.createElement("p");p.textContent=text;el.append(b,p);log.append(el);log.scrollTop=log.scrollHeight;}
 function say(text){if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=1; speechSynthesis.speak(u);}}
 function reply(text,voice=true){addMessage("J.A.R.V.I.S.",text);state.textContent="RESPONSE READY";if(voice)say(text);}

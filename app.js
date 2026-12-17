@@ -61,7 +61,11 @@ reply(answer);
 }
 $("#form").addEventListener("submit",e=>{e.preventDefault();handle(promptBox.value);});
 document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>handle(b.dataset.command)));
-$("#clear").addEventListener("click",()=>{log.innerHTML="";addMessage("J.A.R.V.I.S.","Conversation cleared. Ready for your next command.");});
+$("#clear").addEventListener("click",()=>{
+  log.innerHTML="";
+  conversationHistory.length = 0;
+  addMessage("J.A.R.V.I.S.","Conversation cleared. Ready for your next command.");
+});
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let recognition=null,listening=false;
 if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;$("#mic").classList.add("listening");$("#mic").textContent="● LISTENING…";state.textContent="LISTENING FOR COMMAND"};recognition.onresult=e=>{const heard=e.results[0][0].transcript;promptBox.value=heard;handle(heard);};recognition.onerror=e=>{reply("Voice recognition error: "+e.error+". You can type your command instead.",false);};recognition.onend=()=>{listening=false;$("#mic").classList.remove("listening");$("#mic").innerHTML="<span>🎙</span> TAP TO SPEAK";state.textContent="AWAITING COMMAND";};}

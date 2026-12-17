@@ -5,6 +5,34 @@ function say(text){if("speechSynthesis" in window){speechSynthesis.cancel();cons
 function reply(text,voice=true){addMessage("J.A.R.V.I.S.",text);state.textContent="RESPONSE READY";if(voice)say(text);}
 function updateClock(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});$("#date").textContent=d.toLocaleDateString([], {weekday:"long",year:"numeric",month:"long",day:"numeric"});}
 setInterval(updateClock,1000);updateClock();
+
+async function askCloudflare(message) {
+  state.textContent = "THINKING...";
+
+  try {
+    const response = await fetch(
+      "https://royal-truth-130f.wizekay700.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed.");
+    }
+
+    reply(data.reply || "I couldn't generate a response.");
+  } catch (error) {
+    console.error("Cloudflare error:", error);
+    reply("I'm having trouble connecting to my AI brain. Please try again.", false);
+  }
+}
 function handle(raw){const q=raw.trim();if(!q)return;addMessage("YOU",q);promptBox.value="";const s=q.toLowerCase();let answer="";
 if(/\b(time|clock)\b/.test(s)){answer="The time is "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+".";}
 else if(/\b(date|day|today)\b/.test(s)){answer="Today is "+new Date().toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+".";}

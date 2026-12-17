@@ -31,7 +31,16 @@ async function askCloudflare(message) {
       throw new Error(data.error || "AI request failed.");
     }
 
-    reply(data.reply || "I couldn't generate a response.");
+    const replyText = data.reply || "I couldn't generate a response.";
+
+conversationHistory.push(
+  { role: "user", content: message },
+  { role: "assistant", content: replyText }
+);
+
+conversationHistory.splice(0, Math.max(0, conversationHistory.length - 20));
+
+reply(replyText);
   } catch (error) {
     console.error("Cloudflare error:", error);
     reply("I'm having trouble connecting to my AI brain. Please try again.", false);

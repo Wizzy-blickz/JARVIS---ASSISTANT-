@@ -1,0 +1,22 @@
+{
+  "name": "J.A.R.V.I.S. Personal Assistant",
+  "short_name": "J.A.R.V.I.S.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06111f",
+  "theme_color": "#06111f",
+  "description": "Personal assistant for Redmi 15C",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

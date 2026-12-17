@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06111f">
+  <meta name="description" content="J.A.R.V.I.S. personal assistant for Redmi 15C">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>J.A.R.V.I.S.</title>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="brandicon">✦</div><div><h1>J.A.R.V.I.S.</h1><small>PERSONAL ASSISTANT · MK I</small></div></div>
+      <span class="status"><i></i> SYSTEM READY</span>
+    </header>
+
+    <section class="core-wrap">
+      <div class="rings"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="core"><span>J</span><small>AI CORE</small></div></div>
+      <div class="state" id="state">AWAITING COMMAND</div>
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date">Loading date…</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><span>CONVERSATION LOG</span><button id="clear" class="ghost">CLEAR</button></div>
+      <div id="log" class="log" aria-live="polite">
+        <div class="message jarvis"><b>J.A.R.V.I.S.</b><p>Good day. Systems are ready. How may I assist you?</p></div>
+      </div>
+      <form id="form" class="composer">
+        <input id="prompt" autocomplete="off" placeholder="Type a command or ask something…" aria-label="Message JARVIS">
+        <button class="send" aria-label="Send message">➤</button>
+      </form>
+      <button id="mic" class="mic"><span>🎙</span> TAP TO SPEAK</button>
+      <p id="hint" class="hint">Voice recognition availability depends on your browser and language settings.</p>
+    </section>
+
+    <section class="quick">
+      <div class="section-title">QUICK COMMANDS</div>
+      <div class="tiles">
+        <button data-command="What time is it?"><b>◷</b><span>TIME</span></button>
+        <button data-command="What's today's date?"><b>▦</b><span>DATE</span></button>
+        <button data-command="Open YouTube"><b>▶</b><span>YOUTUBE</span></button>
+        <button data-command="Search Google for computer science"><b>⌕</b><span>SEARCH</span></button>
+        <button data-command="Help"><b>?</b><span>HELP</span></button>
+        <button data-command="System status"><b>⌁</b><span>STATUS</span></button>
+      </div>
+    </section>
+    <footer>J.A.R.V.I.S. · REDMI 15C EDITION <span>v1.0.0</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

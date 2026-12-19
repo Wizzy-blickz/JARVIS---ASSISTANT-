@@ -10,6 +10,9 @@ setInterval(updateClock,1000);updateClock();
 async function askCloudflare(message) {
   state.textContent = "THINKING...";
 
+  
+  const startTime = performance.now();
+
   try {
     const response = await fetch(
       "https://royal-truth-130f.wizekay700.workers.dev",
@@ -19,11 +22,15 @@ async function askCloudflare(message) {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-  message,
-  messages: conversationHistory
-})
+          message,
+          messages: conversationHistory
+        })
       }
     );
+
+    const elapsedTime = (
+      (performance.now() - startTime) / 1000
+    ).toFixed(2);
 
     const data = await response.json();
 

@@ -11,6 +11,7 @@ async function askCloudflare(message) {
   state.textContent = "THINKING...";
 
   
+  
   const startTime = performance.now();
 
   try {
@@ -28,14 +29,14 @@ async function askCloudflare(message) {
       }
     );
 
+    const data = await response.json();
+
     const elapsedTime = (
       (performance.now() - startTime) / 1000
     ).toFixed(2);
 
-    const data = await response.json();
-
     if (!response.ok) {
-      throw new Error(data.error || "AI request failed.");
+      throw new Error(data.error || "AI request failed");
     }
 
     const replyText = data.reply || "I couldn't generate a response.";

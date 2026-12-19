@@ -66,6 +66,7 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
+
 async function askCloudflare(message) {
   state.textContent = "THINKING...";
 
@@ -86,24 +87,108 @@ async function askCloudflare(message) {
       }
     );
 
-    const data = await response.json();
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(errorText || "AI request failed");
+    }
+
+    if (!response.body) {
+      throw new Error("Streaming is not supported by this response.");
+    }
+
+    const messageElement = addMessage("J.A.R.V.I.S.", "");
+    const paragraph = messageElement.querySelector("p");
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    let buffer = "";
+    let replyText = "";
+
+    function processLine(line) {
+      if (!line.startsWith("data:")) return;
+
+      const payload = line.slice(5).trim();
+
+      if (!payload || payload === "[DONE]") return;
+
+      try {
+        const chunk = JSON.parse(payload);
+
+        const content =
+          chunk.response ??
+          chunk.choices?.[0]?.delta?.content ??
+          chunk.choices?.[0]?.message?.content ??
+          "";
+
+        if (typeof content === "string" && content) {
+          replyText += content;
+          paragraph.textContent = replyText;
+          log.scrollTop = log.scrollHeight;
+        }
+      } catch (error) {
+        console.warn("Stream chunk parsing issue:", error);
+      }
+    }
+
+    while (true) {
+      const { value, done } = await reader.read();
+
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+
+      const lines = buffer.split("\n");
+      buffer = lines.pop() || "";
+
+      lines.forEach(processLine);
+    }
+
+    buffer += decoder.decode();
+
+    if (buffer.trim()) {
+      processLine(buffer.trim());
+    }
+
+    if (!replyText) {
+      throw new Error("The AI returned an empty response.");
+    }
 
     const elapsedTime = (
       (performance.now() - startTime) / 1000
     ).toFixed(2);
 
-    if (!response.ok) {
-      throw new Error(data.error || "AI request failed");
-    }
-
-    const replyText = data.reply || "I couldn't generate a response.";
-
-    console.log("SAVING HISTORY:", JSON.stringify(conversationHistory));
-
     conversationHistory.push(
       { role: "user", content: message },
       { role: "assistant", content: replyText }
     );
+
+    conversationHistory.splice(
+      0,
+      Math.max(0, conversationHistory.length - 20)
+    );
+
+    const timing = document.createElement("small");
+    timing.textContent = "⏱ Response time: " + elapsedTime + " seconds";
+    timing.style.display = "block";
+    timing.style.marginTop = "8px";
+    timing.style.opacity = "0.7";
+
+    messageElement.append(timing);
+
+    state.textContent = "RESPONSE READY";
+    say(replyText);
+
+  } catch (error) {
+    console.error("Cloudflare streaming error:", error);
+
+    reply(
+      "I'm having trouble connecting to my AI brain. Please try again.",
+      false
+    );
+  }
+}
+
 
     conversationHistory.splice(
       0,

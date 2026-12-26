@@ -1,4 +1,4 @@
-const CACHE = "jarvis-redmi-v8";
+const CACHE = "jarvis-redmi-v9";
 
 const FILES = [
   "./",
@@ -7,7 +7,8 @@ const FILES = [
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./jarvis-head.gif"
 ];
 
 self.addEventListener("install", event => {

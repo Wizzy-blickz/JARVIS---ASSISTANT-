@@ -1,55 +1,112 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#06111f">
-  <meta name="description" content="J.A.R.V.I.S. personal assistant for Redmi 15C">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05040c">
+  <meta name="description" content="J.A.R.V.I.S. MK II - Personal AI Assistant">
+  <title>J.A.R.V.I.S. MK II</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
-  <title>J.A.R.V.I.S.</title>
 </head>
+
 <body>
   <main class="shell">
+
     <header>
-      <div class="brand"><div class="brandicon">✦</div><div><h1>J.A.R.V.I.S.</h1><small>PERSONAL ASSISTANT · MK I</small></div></div>
-      <span class="status"><i></i> SYSTEM READY</span>
+      <div class="brand">
+        <div class="brandicon">J</div>
+        <div>
+          <h1>J.A.R.V.I.S.</h1>
+          <p>MARK II · ADVANCED AI SYSTEM</p>
+        </div>
+      </div>
+
+      <div class="status" id="state">SYSTEM INITIALIZING</div>
     </header>
 
+    <section class="owner-panel">
+      <div class="owner-label">SYSTEM CREATOR / OWNER</div>
+      <div class="owner-name">WIZZY KAY</div>
+      <div class="owner-detail">
+        Also known as Okure Wizdom<br>
+        Creator and Programmer of J.A.R.V.I.S.
+      </div>
+    </section>
+
     <section class="core-wrap">
-      <div class="rings"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="core"><span>J</span><small>AI CORE</small></div></div>
-      <div class="state" id="state">AWAITING COMMAND</div>
-      <div class="clock" id="clock">--:--</div>
-      <div class="date" id="date">Loading date…</div>
+      <div class="rings">
+        <div class="ring-a"></div>
+        <div class="ring-b"></div>
+        <div class="core"></div>
+      </div>
+      <div class="state">NEURAL CORE ONLINE</div>
+    </section>
+
+    <section>
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="date" id="date">INITIALIZING DATE...</div>
     </section>
 
     <section class="panel">
-      <div class="panel-head"><span>CONVERSATION LOG</span><button id="clear" class="ghost">CLEAR</button></div>
-      <div id="log" class="log" aria-live="polite">
-        <div class="message jarvis"><b>J.A.R.V.I.S.</b><p>Good day. Systems are ready. How may I assist you?</p></div>
+      <div class="log" id="log">
+        <div class="message jarvis">
+          <b>J.A.R.V.I.S.</b>
+          <p>MK II interface initialized. Awaiting your command, Sir.</p>
+        </div>
       </div>
-      <form id="form" class="composer">
-        <input id="prompt" autocomplete="off" placeholder="Type a command or ask something…" aria-label="Message JARVIS">
-        <button class="send" aria-label="Send message">➤</button>
+
+      <form class="composer" id="form">
+        <input
+          type="text"
+          id="prompt"
+          placeholder="Enter a command..."
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" aria-label="Send command">➤</button>
+
+        <button
+          type="button"
+          class="mic"
+          id="mic"
+          aria-label="Voice input"
+        >🎙</button>
       </form>
-      <button id="mic" class="mic"><span>🎙</span> TAP TO SPEAK</button>
-      <p id="hint" class="hint">Voice recognition availability depends on your browser and language settings.</p>
+
+      <p class="hint">TEXT INPUT · VOICE INTERACTION · AI RESPONSE</p>
     </section>
 
     <section class="quick">
-      <div class="section-title">QUICK COMMANDS</div>
+      <h3>Quick Commands</h3>
+
       <div class="tiles">
-        <button data-command="What time is it?"><b>◷</b><span>TIME</span></button>
-        <button data-command="What's today's date?"><b>▦</b><span>DATE</span></button>
-        <button data-command="Open YouTube"><b>▶</b><span>YOUTUBE</span></button>
-        <button data-command="Search Google for computer science"><b>⌕</b><span>SEARCH</span></button>
-        <button data-command="Help"><b>?</b><span>HELP</span></button>
-        <button data-command="System status"><b>⌁</b><span>STATUS</span></button>
+        <button type="button" data-command="What time is it?">◷ Time</button>
+        <button type="button" data-command="What is today's date?">▦ Date</button>
+        <button type="button" data-command="System status">◈ System status</button>
+        <button type="button" data-command="Open YouTube">▷ YouTube</button>
       </div>
     </section>
-    <footer>J.A.R.V.I.S. · REDMI 15C EDITION <span>v1.0.0</span></footer>
+
+    <section class="quick">
+      <h3>System Controls</h3>
+
+      <div class="tiles">
+        <button type="button" id="clear">⌫ Clear chat</button>
+        <button type="button" data-command="What can you do?">⌘ Help</button>
+      </div>
+    </section>
+
+    <footer>
+      J.A.R.V.I.S. MK II<br>
+      CREATED & PROGRAMMED BY WIZZY KAY<br>
+      PERSONAL AI SYSTEM · VERSION 2.0
+    </footer>
+
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>

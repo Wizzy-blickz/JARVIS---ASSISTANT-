@@ -592,3 +592,61 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+/* Animated J.A.R.V.I.S. logo */
+
+.brandicon.ai-logo {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-face {
+  position: relative;
+  width: 29px;
+  height: 34px;
+  border: 2px solid var(--blue-bright);
+  border-radius: 45% 45% 42% 42%;
+  background: radial-gradient(circle, #31205e, #07172b);
+  box-shadow: 0 0 14px var(--blue);
+  animation: logoMove 4s ease-in-out infinite;
+}
+
+.logo-eyes {
+  position: absolute;
+  top: 11px;
+  left: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-bright);
+  box-shadow: 13px 0 0 var(--blue-bright),
+              0 0 8px var(--blue-bright),
+              13px 0 8px var(--blue-bright);
+  animation: logoBlink 4s infinite;
+}
+
+.logo-mouth {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 10px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-bottom: 2px solid var(--purple-bright);
+  border-radius: 50%;
+  animation: logoSmile 3s ease-in-out infinite;
+}
+
+@keyframes logoMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes logoBlink {
+  0%, 45%, 50%, 100% { transform: scaleY(1); }
+  47%, 48% { transform: scaleY(0.1); }
+}
+
+@keyframes logoSmile {
+  0%, 100% { width: 8px; }
+  50% { width: 14px; }
+}

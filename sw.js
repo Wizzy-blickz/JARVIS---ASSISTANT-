@@ -1,4 +1,4 @@
-const CACHE = "jarvis-redmi-v7";
+const CACHE = "jarvis-redmi-v8";
 
 const FILES = [
   "./",

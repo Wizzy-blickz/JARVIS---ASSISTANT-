@@ -217,10 +217,59 @@ header {
 }
 
 .core::before {
-  content: "J";
-  font-size: 55px;
-  font-weight: 200;
-  text-shadow: 0 0 18px white, 0 0 30px var(--blue);
+  content: "";
+  position: absolute;
+  width: 62px;
+  height: 72px;
+  border: 2px solid var(--blue-bright);
+  border-radius: 48% 48% 44% 44%;
+  background:
+    radial-gradient(ellipse at 30% 43%, #67e8f9 0 4px, transparent 5px),
+    radial-gradient(ellipse at 70% 43%, #67e8f9 0 4px, transparent 5px);
+  box-shadow:
+    0 0 12px var(--blue),
+    inset 0 0 14px rgba(56, 189, 248, 0.3);
+  animation: aiFaceMove 4s ease-in-out infinite;
+}
+
+.core::after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 11px;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom: 2px solid var(--purple-bright);
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 5px 10px rgba(168, 85, 247, 0.5);
+  animation: aiSmile 3s ease-in-out infinite;
+}
+
+@keyframes aiFaceMove {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(0) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(0deg);
+  }
+}
+
+@keyframes aiSmile {
+  0%, 100% {
+    width: 18px;
+    height: 7px;
+  }
+  50% {
+    width: 28px;
+    height: 12px;
+  }
 }
 
 .state {

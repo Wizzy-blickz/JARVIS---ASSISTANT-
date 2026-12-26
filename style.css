@@ -650,3 +650,35 @@ footer {
   0%, 100% { width: 8px; }
   50% { width: 14px; }
 }
+/* J.A.R.V.I.S. MK II - Animated Robot Avatar */
+
+.robot-stage {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.robot-avatar {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.4));
+}
+
+@media (max-width: 480px) {
+  .robot-stage {
+    max-width: 100%;
+  }
+
+  .robot-avatar {
+    max-width: 340px;
+  }
+}
